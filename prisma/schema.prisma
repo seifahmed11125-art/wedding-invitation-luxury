@@ -1,0 +1,106 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  password      String
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model SiteSettings {
+  id              String   @id @default("settings")
+  primaryColor    String   @default("#FCF9F5")
+  accentColor     String   @default("#D4AF37")
+  luxuryBlush     String   @default("#F7E7E2")
+  luxuryBeige     String   @default("#F5F1ED")
+  luxuryDark      String   @default("#2C2C2C")
+  
+  fontSerif       String   @default("Cormorant Garamond")
+  fontSans        String   @default("Manrope")
+  
+  enableMusic     Boolean  @default(true)
+  musicUrl        String?  @default("https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3")
+  
+  seoTitle        String   @default("S & A | Wedding Invitation")
+  seoDescription  String   @default("Join us in celebrating the union of Sarah & Alexander")
+  ogImage         String?
+  favicon         String?
+  slug            String   @default("sarah-alexander")
+  
+  updatedAt       DateTime @updatedAt
+}
+
+model HeroSection {
+  id              String   @id @default("hero")
+  groomName       String   @default("Alexander")
+  brideName       String   @default("Sarah")
+  subtitle        String   @default("Together with their families")
+  weddingDate     String   @default("Saturday, June 28, 2026")
+  location        String   @default("New York City")
+  backgroundImage String   @default("https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=2000")
+  overlayOpacity  Float    @default(0.4)
+  
+  updatedAt       DateTime @updatedAt
+}
+
+model CountdownSection {
+  id              String   @id @default("countdown")
+  targetDate      DateTime @default("2026-06-28T16:00:00Z")
+  title           String   @default("The Final Countdown")
+  subtitle        String   @default("Until our journey begins")
+  
+  updatedAt       DateTime @updatedAt
+}
+
+model EventDetailsSection {
+  id              String   @id @default("event")
+  ceremonyTitle   String   @default("The Wedding Ceremony")
+  ceremonyTime    String   @default("4:00 PM")
+  venueName       String   @default("St. Patrick's Cathedral")
+  venueAddress    String   @default("5th Ave, New York, NY 10022")
+  dressCode       String   @default("Black Tie Optional")
+  
+  updatedAt       DateTime @updatedAt
+}
+
+model LocationSection {
+  id              String   @id @default("location")
+  title           String   @default("Location")
+  subtitle        String   @default("Getting There")
+  description     String   @default("The ceremony and reception will be held at the iconic Plaza Hotel in the heart of New York City.")
+  venueName       String   @default("The Plaza Hotel")
+  venueAddress    String   @default("768 5th Ave, New York, NY 10019")
+  googleMapsUrl   String   @default("https://www.google.com/maps/dir/?api=1&destination=The+Plaza+Hotel+New+York")
+  mapPreviewImage String?
+  buttonText      String   @default("Open Google Maps")
+  
+  updatedAt       DateTime @updatedAt
+}
+
+model GalleryImage {
+  id          String   @id @default(cuid())
+  url         String
+  alt         String?
+  caption     String?
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model ClosingSection {
+  id          String   @id @default("closing")
+  title       String   @default("Thank You for Celebrating With Us")
+  message     String   @default("With Love, Sarah & Alexander")
+  footerText  String   @default("2026")
+  endingQuote String?  @default("Forever & Always")
+  
+  updatedAt   DateTime @updatedAt
+}
